@@ -1,36 +1,80 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Darlington Iroegbu - Portfolio
 
-## Getting Started
+A responsive, one-page portfolio for Darlington Iroegbu, built with the Next.js
+App Router, React, TypeScript, and original CSS. It uses no component library or
+remote font downloads.
 
-First, run the development server:
+## Features
+
+- Sticky navigation to Home, Services, Work, About, and Contact.
+- Portfolio content for AI automation, AI software development, and AI video.
+- Responsive layouts, keyboard-visible focus styles, and a skip link.
+- In-view section transitions using Motion. They are disabled when
+  `prefers-reduced-motion: reduce` is enabled.
+- Contact and project links use the supplied email and profiles.
+- Canonical, Open Graph, robots, and sitemap metadata are prepared for a
+  deployed site URL.
+
+## Requirements
+
+- Node.js and npm
+
+## Run locally
+
+From this project directory:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local development server. |
+| `npm run lint` | Run ESLint. |
+| `npm run build` | Create the optimized production build. |
+| `npm run start` | Serve the production build locally. |
 
-## Learn More
+For a production preview, run `npm run build` first, then `npm run start`.
 
-To learn more about Next.js, take a look at the following resources:
+## Configure the deployed URL
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The portfolio has no deployed domain configured yet. Before deployment, set
+`NEXT_PUBLIC_SITE_URL` to the real canonical origin, including its scheme, in
+the hosting provider's environment settings or a local `.env.local` file:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```env
+NEXT_PUBLIC_SITE_URL=https://your-deployed-domain
+```
 
-## Deploy on Vercel
+Replace the example value with the actual domain. When configured, the site
+uses it for the canonical URL, Open Graph and Twitter image URLs, the sitemap
+entry, and the sitemap URL in `robots.txt`. Without it, those absolute URLs are
+omitted rather than generated with a placeholder domain.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+app/
+  components/
+    SectionInViewMotion.tsx  # In-view section animations
+  globals.css               # Global styles and reduced-motion handling
+  layout.tsx                # Metadata and root layout
+  page.module.css           # Portfolio layout and component styles
+  page.tsx                  # One-page content and section data
+  robots.ts                 # Robots rules
+  sitemap.ts                # Sitemap route
+public/
+  autom.jpg                 # Automation project image
+  ava.jpg                   # AI video project image
+  bra.jpg                   # Brandify project image
+  og-image.png              # Supplied portrait and social preview image
+```
+
+Repeated sections and project/tool cards are driven by data in `app/page.tsx`.
+Update the CSS Modules file for page-specific styling and `app/globals.css` for
+global styles.
